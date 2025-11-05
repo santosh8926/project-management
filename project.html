@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Group Project Management</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #003366;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+    }
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #003366;
+    }
+    .role-section {
+      margin-top: 20px;
+      border-top: 2px solid #eee;
+      padding-top: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, textarea, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #003366;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #0055a5;
+    }
+    .task-list {
+      margin-top: 10px;
+      background: #f9fafc;
+      padding: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Group Project Management Platform</h1>
+  </header>
+
+  <div class="container">
+    <section>
+      <h2>Admin (Teacher) Dashboard</h2>
+      <label>Project Title</label>
+      <input type="text" id="projectTitle" placeholder="Enter project title">
+
+      <label>Assign to Group</label>
+      <input type="text" id="groupName" placeholder="Enter group name">
+
+      <label>Deadline</label>
+      <input type="date" id="deadline">
+
+      <button onclick="assignProject()">Assign Project</button>
+
+      <div id="assignedProjects" class="task-list"></div>
+    </section>
+
+    <section class="role-section">
+      <h2>User (Student) Dashboard</h2>
+      <label>Task Name</label>
+      <input type="text" id="taskName" placeholder="Enter task name">
+
+      <label>Milestone</label>
+      <input type="text" id="milestone" placeholder="Describe milestone">
+
+      <label>Progress</label>
+      <select id="progress">
+        <option value="Not Started">Not Started</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <button onclick="addTask()">Add Task</button>
+
+      <div id="taskList" class="task-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const assignedProjects = [];
+    const studentTasks = [];
+
+    function assignProject() {
+      const title = document.getElementById("projectTitle").value;
+      const group = document.getElementById("groupName").value;
+      const deadline = document.getElementById("deadline").value;
+
+      if (title && group && deadline) {
+        assignedProjects.push({ title, group, deadline });
+        document.getElementById("assignedProjects").innerHTML =
+          assignedProjects.map(p => <p><b>${p.title}</b> - ${p.group} (Deadline: ${p.deadline})</p>).join('');
+        alert("Project assigned successfully!");
+      } else {
+        alert("Please fill all fields!");
+      }
+    }
+
+    function addTask() {
+      const task = document.getElementById("taskName").value;
+      const milestone = document.getElementById("milestone").value;
+      const progress = document.getElementById("progress").value;
+
+      if (task && milestone) {
+        studentTasks.push({ task, milestone, progress });
+        document.getElementById("taskList").innerHTML =
+          studentTasks.map(t => <p><b>${t.task}</b> - ${t.milestone} [${t.progress}]</p>).join('');
+        alert("Task added successfully!");
+      } else {
+        alert("Please fill all fields!");
+      }
+    }
+  </script>
+</body>
+</html>
